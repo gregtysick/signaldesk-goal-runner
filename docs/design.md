@@ -1,19 +1,21 @@
 # Design notes
 
+> Historical design notes for the protected-installation and authority primitives. These describe a separate, not-qualified deployment path, not the capabilities of the current user-level direct pilot. For the working direct Codex controller and temporary watchdog proof, see [Pilot instructions](pilot.md).
+
 The prototype separates task policy from persistence. The installation adapter rechecks current authority under the state lock before appending a hash-chained event or replacing its checkpoint. If an event exists without a matching checkpoint, writes stop for reconciliation.
 
-## Current boundaries
+## Historical primitive boundaries
 
 - `EventStore` is a low-level synthetic primitive. The director uses `DirectorInstallation` for authority and persistence.
 - Locks protect cooperating processes on one host. Shared-folder synchronization does not provide distributed exclusion or protect against an offline former coordinator.
 - A real controller must resolve uncertain side effects before retrying and independently verify results against exact artifact revisions.
-- No worker invocation, service, watchdog, multi-host transfer, production approval, or cost enforcement is implemented here.
+- This historical protected-installation primitive implements no worker invocation, service, watchdog, multi-host transfer, production approval, or cost enforcement. The separate user-level pilot implements bounded worker invocation and a temporary watchdog; it does not qualify the protected deployment.
 - All examples and tests use disposable synthetic data.
 ## Multi-agent direction
 
 The intended director owns the goal across workers and verifies exact results before advancing dependencies. The current selection module is pure decision logic; supplied eligibility, isolation, account, budget and recovery facts are not independently authenticated. It does not dispatch, stop, reconcile or verify a worker. Multica is a potential coordination adapter, and real handoffs require separate scoped authorization and end-to-end evidence.
 
-## Installation authority
+## Protected installation authority (design only; not qualified)
 
 The trusted launcher enters through `open_installed()`. Windows reads `HKLM\SOFTWARE\Build Vault\Goal Runner` and its separate `FirstOwner` child in the 64-bit registry view. Both have string values `InstallationRoot` and `InstallationSHA256`. Linux reads `/etc/build-vault-goal-runner/bootstrap.json` and `first-owner.json` with keys `root` and `sha256` from root-owned storage without group/other write access. The two slots must match. A missing first-owner anchor or a changed selection blocks both existing handles and new opens. Protect the first-owner anchor against changes for the lifetime of this installation. There is no live transfer protocol. Task input supplies a task identifier, artifact digest and expected state sequence.
 
