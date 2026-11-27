@@ -27,7 +27,7 @@ The caller must route all writes to one qualified coordination endpoint. A local
 
 The controller is conventional Python software; it is not an AI agent. It starts from an already approved task manifest and delegates actual work to the selected implementation agent. The current real Codex adapter has been qualified on Windows for bounded trials; the controller is designed to be portable. Remote agents and alternate execution hosts need their own qualified adapter and preflight. Multica and adaptive routing are not prerequisites for the direct pilot.
 
-Use the manual init, run, watch and status commands in [Pilot instructions](docs/pilot.md). No scheduler is required for a foreground run. The current candidate has demonstrated two real tasks, four separate native Codex turns, six actual passing unit tests, continuation after a clean controller exit and unchanged replay. A separate full-outcome review of that specific demonstration remains pending. No permanent service or general-purpose skill is installed by cloning this repository.
+Use the manual init, run, watch and status commands in [Pilot instructions](docs/pilot.md). No scheduler is required for a foreground run. The current candidate has demonstrated two real tasks, four separate native Codex turns, six actual passing unit tests, continuation after a clean controller exit and unchanged replay. A separate independent reviewer accepted the original bounded demonstration on recomputed receipt evidence; post-completion cache drift was documented. That review did not certify permanent installation. No permanent service or general-purpose skill is installed by cloning this repository.
 
 ## Run the tests
 
