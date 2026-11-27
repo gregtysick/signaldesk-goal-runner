@@ -1,0 +1,89 @@
+{
+  "version": 2,
+  "scope": "disposable-nonproduction",
+  "incremental_spend_ceiling": 0,
+  "goal": "Build a three-part disposable demonstration",
+  "max_repairs": 2,
+  "timeout_seconds": 10,
+  "max_invocations": 20,
+  "profiles": [
+    {
+      "id": "worker-a",
+      "adapter": "synthetic",
+      "role": "worker",
+      "skills": [
+        "code"
+      ],
+      "cost_rank": 1,
+      "qualified": true
+    },
+    {
+      "id": "worker-b",
+      "adapter": "synthetic",
+      "role": "worker",
+      "skills": [
+        "code"
+      ],
+      "cost_rank": 2,
+      "qualified": true
+    },
+    {
+      "id": "reviewer",
+      "adapter": "synthetic",
+      "role": "reviewer",
+      "skills": [
+        "code"
+      ],
+      "cost_rank": 1,
+      "qualified": true
+    }
+  ],
+  "tasks": [
+    {
+      "id": "task-1",
+      "depends": [],
+      "instruction": "Produce artifact 1",
+      "skills": [
+        "code"
+      ],
+      "outputs": [
+        "task-1.txt"
+      ],
+      "fixture_files": {
+        "task-1.txt": "artifact 1\n"
+      }
+    },
+    {
+      "id": "task-2",
+      "depends": [
+        "task-1"
+      ],
+      "instruction": "Produce artifact 2",
+      "skills": [
+        "code"
+      ],
+      "outputs": [
+        "task-2.txt"
+      ],
+      "fixture_files": {
+        "task-2.txt": "artifact 2\n"
+      }
+    },
+    {
+      "id": "task-3",
+      "depends": [
+        "task-2"
+      ],
+      "instruction": "Produce artifact 3",
+      "skills": [
+        "code"
+      ],
+      "outputs": [
+        "task-3.txt"
+      ],
+      "fixture_files": {
+        "task-3.txt": "artifact 3\n"
+      }
+    }
+  ]
+}

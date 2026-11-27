@@ -1,5 +1,5 @@
 [project]
-name = "signaldesk-goal-runner"
+name = "build-vault-goal-runner"
 version = "0.0.1"
-description = "Restricted deterministic Goal Runner state primitives"
+description = "Experimental user-level Build Vault Goal Runner pilot"
 requires-python = ">=3.11"
